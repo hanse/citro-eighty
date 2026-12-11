@@ -1,4 +1,5 @@
 import {
+  type AppResource,
   createCache,
   createEmail,
   createJobs,
@@ -18,3 +19,11 @@ export const jobs: ReturnType<typeof createJobs> = createJobs({
   queues: ['citro80'],
 });
 export const slack: ReturnType<typeof createSlack> = createSlack();
+
+/** Closes the client that adds jobs, at shutdown. */
+export const jobsResource: AppResource = {
+  name: 'jobs',
+  stop: async () => {
+    await jobs.backend.close?.();
+  },
+};

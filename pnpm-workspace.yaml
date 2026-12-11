@@ -16,10 +16,8 @@ publicHoistPattern:
   - '*@types*'
   - '*@vitest*'
   - '*@redis*'
-  - '*@express*'
   - '*@sentry*'
 
 updateConfig:
   ignoreDependencies:
-    - express
     - typescript

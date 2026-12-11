@@ -2,11 +2,13 @@ import {
   getLogger,
   registerDefaultCommands,
   registerManagementCommand,
+  resources,
   runManagementCommands,
   sql,
+  withResources,
 } from '@devmoods/express-extras';
 
-import { postgres } from './api/config.js';
+import { jobsResource, postgres } from './api/config.js';
 import { app } from './api/index.js';
 import { killChargingJob } from './api/jobs.js';
 import { type DB } from './types/db.gen.js';
@@ -33,5 +35,8 @@ registerManagementCommand((command) => {
   });
 });
 
-await runManagementCommands();
-await postgres.end();
+// Ends the pools and the job client when the command is done, also when it
+// fails.
+await withResources([resources.postgres(postgres), jobsResource], () =>
+  runManagementCommands(),
+);
