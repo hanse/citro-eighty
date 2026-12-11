@@ -14,7 +14,7 @@ import { closeSentry } from '@devmoods/sentry';
 import { type } from 'arktype';
 
 import { auth, filterUser } from './auth.js';
-import { jobs, postgres, redis } from './config.js';
+import { jobsResource, postgres, redis } from './config.js';
 import { type VehicleRecord } from './enode.js';
 import { postSlackMessageJob } from './jobs.js';
 import {
@@ -31,13 +31,7 @@ export const app = impress({
     { name: 'sentry', afterShutdown: () => closeSentry() },
     resources.postgres(postgres),
     resources.redis(redis, { connectTimeoutMs: 10_000, stopTimeoutMs: 5000 }),
-    {
-      name: 'jobs',
-      // The client that adds jobs.
-      stop: async () => {
-        await jobs.backend.close?.();
-      },
-    },
+    jobsResource,
     { name: 'ssr', start: () => ssr.start(), stop: () => ssr.stop() },
   ],
   onStart() {
