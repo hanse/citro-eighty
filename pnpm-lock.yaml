@@ -15,8 +15,8 @@ importers:
         specifier: ^0.83.0
         version: 0.83.0(@opentelemetry/api@1.10.0)(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(rolldown@1.2.18)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(@types/express@5.0.6)(@vitejs/plugin-react@6.3.0(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(rolldown@1.2.18)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(arktype@2.2.9)(babel-plugin-react-compiler@1.0.0)(faktory-worker@4.7.1)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15))
       '@devmoods/fetch':
-        specifier: ^4.3.1
-        version: 4.3.1
+        specifier: ^4.3.2
+        version: 4.3.2
       '@devmoods/postgres-admin':
         specifier: ^0.26.0
         version: 0.26.0(@devmoods/express-extras@0.83.0(@opentelemetry/api@1.10.0)(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(rolldown@1.2.18)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(@types/express@5.0.6)(@vitejs/plugin-react@6.3.0(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(rolldown@1.2.18)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(arktype@2.2.9)(babel-plugin-react-compiler@1.0.0)(faktory-worker@4.7.1)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.1))
@@ -24,8 +24,8 @@ importers:
         specifier: ^0.10.0
         version: 0.10.0
       '@devmoods/ui':
-        specifier: ^2.21.2
-        version: 2.21.2(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
+        specifier: ^2.26.0
+        version: 2.26.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
       '@standard-schema/spec':
         specifier: ^1.1.0
         version: 1.1.0
@@ -48,8 +48,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       react-router:
-        specifier: ^8.5.1
-        version: 8.5.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^8.5.4
+        version: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@devmoods/oxc':
         specifier: ^0.5.0
@@ -90,12 +90,6 @@ packages:
   '@ariakit/components@0.1.16':
     resolution: {integrity: sha512-c7Si9XlYxietoHb63ibgJCDNim30w6pMeGT3Pps9nJ7YS1rffCf+Y/YpqJYOlZ7BNQFk/qg3+1PvZc9kwH/DBw==}
 
-  '@ariakit/react-components@0.7.2':
-    resolution: {integrity: sha512-OlntJsS1queqHV0OldphIUkgQDK2iMYbSK9usGolw179vz0AJobBTopJrzLIFz4C3QnDWAZvuwSSDHmKZ16WPA==}
-    peerDependencies:
-      react: ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
-
   '@ariakit/react-components@0.7.3':
     resolution: {integrity: sha512-zKxdn+QbSxk2kPYurCH1FZYjJ8IVQxMYcDPxV6u2+JjmsmaCC6BZ0QCmxJ5BVPvCxc7A2zSkIDO1Fw4+OWOvJA==}
     peerDependencies:
@@ -111,12 +105,6 @@ packages:
     resolution: {integrity: sha512-BHGU4MzRqCbeNoyXqCfsgCU8h8tgz6aBN1wZP2uJhpunlPlUh4itVRw6z4X/8T1tXhGGlLK9nU5PQGZx0QvuiA==}
     peerDependencies:
       react: ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  '@ariakit/react@0.4.43':
-    resolution: {integrity: sha512-CIVQ0DG18DoTXRoMHrqvjiG/sd3UehVq26X75l1ctoCYiO6XRpplTXUKv01eb8r7iYXQEkx0+qZk05n/7P0I6w==}
-    peerDependencies:
-      react: ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
 
   '@ariakit/react@0.4.44':
     resolution: {integrity: sha512-Spkk2nX/O6O8iVfv+Z4x8gjga+iXex4aRQpm8UyKiv2qvptW5am2/sXEus829mGTEhSTurSgiOBKtin4oTANUA==}
@@ -234,10 +222,6 @@ packages:
       vite:
         optional: true
 
-  '@devmoods/fetch@4.3.1':
-    resolution: {integrity: sha512-3O19lig5LTUFwAmu8L4IG2BGBhp9ZmlWreOPiDJje+UwoZtH6Vz/TkpqmCZ7I6hxpZfW0xPuk/Mjoapze+H6hw==}
-    engines: {node: '>=22.0.0'}
-
   '@devmoods/fetch@4.3.2':
     resolution: {integrity: sha512-57TlMem5Ot6p3S2T0MSLTxZN0fVQBJEgDCQkL7JQrB1vEzlOjP4o7EewkNERe+gCt10TWRY1dsNL8hpbhJSgKQ==}
     engines: {node: '>=22.0.0'}
@@ -277,13 +261,6 @@ packages:
   '@devmoods/sentry@0.10.0':
     resolution: {integrity: sha512-ooLnXL477cozkGDipKHjM13TE/tiwal4kzR1bI7n7FAIiPpdm/46du2Xf/GsP7Ogx/1HYd/QFegE8cuKjkTp+w==}
 
-  '@devmoods/ui@2.21.2':
-    resolution: {integrity: sha512-NG0C1AyaLXGj7EvSGoOROeAXS+LriFDzYstOQhuc/fXm0cWa94UpR58uLS6Mx+bHPv+dQaCPdVIdwsO+9rZmpQ==}
-    peerDependencies:
-      react: '>=19.2'
-      react-dom: '>=19.2'
-      react-icons: '>=5.0.1'
-
   '@devmoods/ui@2.26.0':
     resolution: {integrity: sha512-LVSDKc/Xc/ZUHrbDNZDvLlJkkEu9hQDNh3IbHJX37SI+WV9LYht4GrNljXBJQ6dgYIfdOL/VsSvv9OluwN3qtQ==}
     peerDependencies:
@@ -297,11 +274,6 @@ packages:
         optional: true
       '@types/react-dom':
         optional: true
-
-  '@dr.pogodin/react-helmet@3.3.2':
-    resolution: {integrity: sha512-II1Grw5k+mfVo3e5WRDtVr3Q+0ivPrq4PVrv9li09N/lmC3F918B+oU3mbtsN/vpSj16TSBDv1vYOolbPOC9Pg==}
-    peerDependencies:
-      react: '19'
 
   '@dr.pogodin/react-helmet@3.3.3':
     resolution: {integrity: sha512-7OD14TzgrZ9q+xk+6L6Uq8sqS4EKu/Pw5dzaQxQCgd07rhg7eMO/AJouahosQjoz+EOsd+6yRFL3gU/7a/J3lg==}
@@ -1885,9 +1857,6 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-fast-compare@3.2.2:
-    resolution: {integrity: sha512-nsO+KSNgo1SbJqJEYRE9ERzo7YtYbou/OqjSQKxV7jcKox7+usiUVZOAC+XnDOABXggQTno0Y1CpVnuWEc1boQ==}
-
   react-fast-compare@3.2.4:
     resolution: {integrity: sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw==}
 
@@ -1895,22 +1864,6 @@ packages:
     resolution: {integrity: sha512-LBLy340Rzqy6+/yVhZKT3B/QpP1BZaesGqasf09HPOBzRarcDIFH0WwXlXQfE7q7ipxK4MSiC5DIBWURCny6fw==}
     peerDependencies:
       react: '*'
-
-  react-router@8.5.1:
-    resolution: {integrity: sha512-5u1eQ46QjuXjNfEnLwzrnou1Bm5dquO3xjVYkkMYCudtkicD2AQHtx+fvXzPATtPJx8TW6DR1x1TDRqsfHyZBw==}
-    engines: {node: '>=22.22.0'}
-    peerDependencies:
-      '@types/react': '>=19.2.0'
-      '@types/react-dom': '>=19.2.0'
-      react: '>=19.2.7'
-      react-dom: '>=19.2.7'
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-      react-dom:
-        optional: true
 
   react-router@8.5.4:
     resolution: {integrity: sha512-3ZBpdF373JnGSbLLCleX0lLtBlazee2wglvSiyA1R0WARYs/hXHgWpkvkPBaysDYXnAYtRoaOsZtrwAV5SrQlQ==}
@@ -2233,17 +2186,6 @@ snapshots:
       '@ariakit/store': 0.1.12
       '@ariakit/utils': 0.2.3
 
-  '@ariakit/react-components@0.7.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@ariakit/components': 0.1.16
-      '@ariakit/react-store': 0.1.14(react@19.3.1)
-      '@ariakit/react-utils': 0.2.9(react@19.3.1)
-      '@ariakit/store': 0.1.12
-      '@ariakit/utils': 0.2.3
-      '@floating-ui/dom': 1.8.0
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
   '@ariakit/react-components@0.7.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ariakit/components': 0.1.16
@@ -2268,12 +2210,6 @@ snapshots:
       '@ariakit/store': 0.1.12
       '@ariakit/utils': 0.2.3
       react: 19.3.1
-
-  '@ariakit/react@0.4.43(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@ariakit/react-components': 0.7.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@ariakit/react@0.4.44(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -2428,10 +2364,6 @@ snapshots:
       - pg-native
       - supports-color
 
-  '@devmoods/fetch@4.3.1':
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-
   '@devmoods/fetch@4.3.2':
     dependencies:
       '@standard-schema/spec': 1.1.0
@@ -2504,20 +2436,6 @@ snapshots:
       - rollup
       - webpack
 
-  '@devmoods/ui@2.21.2(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@ariakit/react': 0.4.43(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@dr.pogodin/react-helmet': 3.3.2(react@19.3.1)
-      '@types/react': 19.3.0
-      '@types/react-dom': 19.3.0(@types/react@19.3.0)
-      classnames: 2.5.1
-      date-fns: 4.4.0
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      react-fast-compare: 3.2.2
-      react-icons: 5.7.0(react@19.3.1)
-      use-abortable-promise: 3.5.0(react@19.3.1)
-
   '@devmoods/ui@2.26.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ariakit/react': 0.4.44(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2532,10 +2450,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
       '@types/react-dom': 19.3.0(@types/react@19.3.0)
-
-  '@dr.pogodin/react-helmet@3.3.2(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
 
   '@dr.pogodin/react-helmet@3.3.3(react@19.3.1)':
     dependencies:
@@ -3750,23 +3664,11 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-fast-compare@3.2.2: {}
-
   react-fast-compare@3.2.4: {}
 
   react-icons@5.7.0(react@19.3.1):
     dependencies:
       react: 19.3.1
-
-  react-router@8.5.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      '@remix-run/route-pattern': 0.22.1
-      cookie-es: 3.1.1
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.0
-      '@types/react-dom': 19.3.0(@types/react@19.3.0)
-      react-dom: 19.3.1(react@19.3.1)
 
   react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
