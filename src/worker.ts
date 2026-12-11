@@ -1,5 +1,5 @@
 import {
-  createFaktoryWorker,
+  createJobWorker,
   setGlobalLoggerContext,
   useJobId,
 } from '@devmoods/express-extras';
@@ -13,7 +13,8 @@ setGlobalLoggerContext(() => ({
 
 await redis.connect();
 
-const worker = await createFaktoryWorker({
+const worker = createJobWorker({
+  backend: jobs.backend,
   jobs: Object.values(appJobs),
   queues: jobs.queues,
 });

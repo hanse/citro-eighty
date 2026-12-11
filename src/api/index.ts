@@ -1,19 +1,20 @@
 import {
+  assertCsrfConfig,
   before,
-  createExpressServer,
   createRouter,
   errorHandler,
   getLogger,
+  impress,
   notFound,
+  resources,
 } from '@devmoods/express-extras';
 import { createSsrMiddleware } from '@devmoods/express-extras/vite/ssr';
 import { admin } from '@devmoods/postgres-admin';
 import { closeSentry } from '@devmoods/sentry';
 import { type } from 'arktype';
-import express from 'express';
 
 import { auth, filterUser } from './auth.js';
-import { postgres, redis } from './config.js';
+import { jobs, postgres, redis } from './config.js';
 import { type VehicleRecord } from './enode.js';
 import { postSlackMessageJob } from './jobs.js';
 import {
@@ -23,7 +24,28 @@ import {
   saveVehicle,
 } from './services.js';
 
-export const app = express();
+// They start in this order, and stop in the reverse order.
+export const app = impress({
+  resources: [
+    // First, so it is flushed last.
+    { name: 'sentry', afterShutdown: () => closeSentry() },
+    resources.postgres(postgres),
+    resources.redis(redis, { connectTimeoutMs: 10_000, stopTimeoutMs: 5000 }),
+    {
+      name: 'jobs',
+      // The client that adds jobs.
+      stop: async () => {
+        await jobs.backend.close?.();
+      },
+    },
+    { name: 'ssr', start: () => ssr.start(), stop: () => ssr.stop() },
+  ],
+  onStart() {
+    // Fail at start, not on the first login or page, when a secret is missing.
+    auth.assertConfig();
+    assertCsrfConfig();
+  },
+});
 
 const logger = getLogger();
 
@@ -43,7 +65,7 @@ app.use(
 );
 
 const api = createRouter();
-app.use('/api', api.getRouter());
+app.use('/api', api);
 
 api.post('/setup', {}, auth.protect(), async () => {
   const user = auth.useCurrentUser()!;
@@ -117,42 +139,19 @@ api.put(
   },
 );
 
-export async function createServer() {
-  const onShutdown = async () => {
-    await Promise.all([redis.quit(), postgres.end()]);
-  };
+// Otherwise the page for unknown URLs would answer.
+api.use(notFound());
 
-  const afterShutdown = async () => {
-    await closeSentry();
-  };
-
-  const healthCheck = async () => {
-    await Promise.all([redis.ping(), postgres.query('SELECT 1')]);
-  };
-
-  const server = createExpressServer(app, {
-    onShutdown,
-    afterShutdown,
-    healthCheck,
-  });
-
-  const ssr = await createSsrMiddleware({
-    async getInitialData() {
-      const user = auth.useCurrentUser();
-      return {
-        user: user ? filterUser(user) : undefined,
-      };
-    },
-  });
-  app.use(ssr);
-  app.use(notFound());
-  app.use(errorHandler());
-
-  return {
-    app,
-    async start() {
-      await redis.connect();
-      await server.start();
-    },
-  };
-}
+const ssr = createSsrMiddleware({
+  // For HMR with the dev server
+  server: app.server,
+  async getInitialData() {
+    const user = auth.useCurrentUser();
+    return {
+      user: user ? filterUser(user) : undefined,
+    };
+  },
+});
+app.use(ssr);
+app.use(notFound());
+app.use(errorHandler());

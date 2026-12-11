@@ -13,7 +13,8 @@
     "strict": true,
     "jsx": "preserve",
     "verbatimModuleSyntax": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node", "vitest/globals"]
   },
   "include": ["src/**/*"],
   "exclude": ["dist"]
