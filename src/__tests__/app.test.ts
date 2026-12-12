@@ -1,3 +1,4 @@
+import { getLogger } from '@devmoods/express-extras';
 import { createTestClient } from '@devmoods/express-extras/vitest';
 
 import { redis } from '../api/config.js';
@@ -54,4 +55,25 @@ test('PUT /api/charges/:vehicleId without a CSRF token is 403', async () => {
   });
 
   await expect(response).toMatchResponse(403);
+});
+
+test('the request log hides tokens in the query', async () => {
+  const info = vi.spyOn(getLogger('http'), 'info');
+  const client = await createTestClient(app);
+
+  try {
+    await client.get('/api/unknown?token=secret&code=123456&page=2');
+
+    const logged = info.mock.calls.filter(([message]) =>
+      message.startsWith('http '),
+    );
+    expect(logged).toHaveLength(2);
+    expect(JSON.stringify(logged)).not.toMatch(/secret|123456/);
+    expect(logged[0]?.[1]).toMatchObject({
+      url: '/api/unknown?token=[redacted]&code=[redacted]&page=2',
+      query: { token: '[redacted]', code: '[redacted]', page: '2' },
+    });
+  } finally {
+    info.mockRestore();
+  }
 });

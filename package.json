@@ -18,11 +18,11 @@
     "generate-types": "bin/server manage generate-db && pnpm run lint --fix && pnpm run format"
   },
   "dependencies": {
-    "@devmoods/config": "^0.4.0",
-    "@devmoods/express-extras": "^0.83.0",
+    "@devmoods/config": "^0.5.0",
+    "@devmoods/express-extras": "^0.84.0",
     "@devmoods/fetch": "^4.3.2",
-    "@devmoods/postgres-admin": "^0.26.0",
-    "@devmoods/sentry": "^0.10.0",
+    "@devmoods/postgres-admin": "^0.27.0",
+    "@devmoods/sentry": "^0.11.0",
     "@devmoods/ui": "^2.26.0",
     "@standard-schema/spec": "^1.1.0",
     "@types/react": "^19.3.0",
