@@ -2,7 +2,7 @@ import {
   Alert,
   Button,
   Input,
-  NumberInput,
+  OtpInput,
   requiredProp,
   Stack,
   useMutation,
@@ -177,10 +177,11 @@ export function MagicLinkOtp() {
       {mutation.error && (
         <Alert intent="error" title="Invalid OTP" onClose={mutation.reset} />
       )}
-      <NumberInput
+      <OtpInput
         name="otp"
         label="OTP"
         hint="Enter the 6-digit code sent to your email"
+        required
       />
       <Button type="submit">Verify</Button>
     </Stack>
