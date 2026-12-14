@@ -18,6 +18,6 @@ test('pnpm-lock.yaml has one version of @devmoods/config', async () => {
 
   expect(
     [...versions],
-    'Two copies of @devmoods/config crash the app at start. Bump it together with the @devmoods libraries that depend on it.',
+    'Expected one @devmoods/config version in pnpm-lock.yaml (none found means the lockfile format changed). Two copies crash the app at start: bump it together with the @devmoods libraries that depend on it.',
   ).toHaveLength(1);
 });
