@@ -23,7 +23,7 @@
     "@devmoods/fetch": "^4.3.2",
     "@devmoods/postgres-admin": "^0.27.0",
     "@devmoods/sentry": "^0.11.0",
-    "@devmoods/ui": "^2.27.0",
+    "@devmoods/ui": "^2.28.0",
     "@standard-schema/spec": "^1.1.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
