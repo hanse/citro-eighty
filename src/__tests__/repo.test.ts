@@ -21,7 +21,7 @@ test('no CLAUDE.md files; agent rules go in AGENTS.md', () => {
 
 test('no .hagos files are committed', () => {
   const files = repoFiles().filter(
-    (file) => file === '.hagos' || file.startsWith('.hagos/'),
+    (file) => file.split('/').includes('.hagos'),
   );
 
   expect(files).toEqual([]);
