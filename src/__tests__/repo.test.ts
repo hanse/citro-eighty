@@ -4,10 +4,10 @@ import { execFileSync } from 'node:child_process';
 function repoFiles() {
   return execFileSync(
     'git',
-    ['ls-files', '--cached', '--others', '--exclude-standard'],
+    ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
     { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
   )
-    .split('\n')
+    .split('\0')
     .filter(Boolean);
 }
 
