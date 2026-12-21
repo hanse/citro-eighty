@@ -11,7 +11,7 @@ import {
   ToastProvider,
   createTheme,
 } from '@devmoods/ui';
-import { Helmet, HelmetProvider } from '@devmoods/ui/helmet';
+import { Helmet, HelmetProvider } from '@dr.pogodin/react-helmet';
 import { type ComponentProps, type ReactNode, StrictMode } from 'react';
 import { NavLink, Outlet, useRouteError, type RouteObject } from 'react-router';
 
