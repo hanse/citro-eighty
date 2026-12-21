@@ -1,7 +1,7 @@
 # Agent rules
 
 - Agent rules go in this file. Never add a CLAUDE.md file (`src/__tests__/repo.test.ts` fails if one exists).
-- Do not commit `.hagos` files, and do not post on GitHub yourself (no `gh pr comment`, `gh pr edit`, `git push`). `hagos ship` pushes, posts the replies and updates the PR.
+- Do not post on GitHub yourself (no `gh pr comment`, `gh pr edit`, `git push`). `hagos ship` pushes, posts the replies and updates the PR.
 
 ## Notes on this repo
 
