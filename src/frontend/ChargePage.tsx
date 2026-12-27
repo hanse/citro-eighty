@@ -71,7 +71,8 @@ function VehiclesList() {
       fetch<Vehicle[]>('/vehicles', { signal }).then((r) => r.jsonData!),
     [],
     {
-      // A new vehicle is linked on another site, and that loads the page again.
+      // Only with vehicles. The page loads again after a new one is linked, and
+      // a first load that fails could fail each minute.
       refetchInterval: (vehicles) =>
         vehicles?.length ? REFETCH_INTERVAL_MS : false,
     },

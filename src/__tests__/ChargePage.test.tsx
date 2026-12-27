@@ -112,10 +112,12 @@ test('a failed load keeps the vehicle, and tries again', async () => {
 
   vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
   await wait(MINUTE);
+
   expect(document.body.textContent).toContain('50%');
 
   answerWith([vehicle(51)]);
   await wait(MINUTE);
+
   expect(document.body.textContent).toContain('51%');
 });
 
