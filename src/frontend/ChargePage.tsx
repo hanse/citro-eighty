@@ -91,8 +91,6 @@ function VehiclesList() {
     );
   }
 
-  const vehicles = data || [];
-
   return (
     <Stack style={{ height: '100%' }}>
       {showError && (
@@ -119,7 +117,7 @@ function VehiclesList() {
         </>
       )}
       <Stack style={{ height: '100%' }}>
-        {vehicles.map((vehicle) => (
+        {data?.map((vehicle) => (
           <VehicleCard key={vehicle.id} vehicle={vehicle} onSubmit={refetch} />
         ))}
       </Stack>
