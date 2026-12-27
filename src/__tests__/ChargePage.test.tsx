@@ -70,6 +70,14 @@ async function wait(ms: number) {
   await act(async () => vi.advanceTimersByTimeAsync(ms));
 }
 
+async function clickTryAgain() {
+  const button = [...document.querySelectorAll('button')].find((element) =>
+    element.textContent.includes('Try again'),
+  )!;
+
+  await act(async () => button.click());
+}
+
 function changeSlider(value: string) {
   const slider = document.querySelector<HTMLInputElement>('[type="range"]')!;
   const { set } = Object.getOwnPropertyDescriptor(
@@ -114,6 +122,7 @@ test('a failed load keeps the vehicle, and tries again', async () => {
   await wait(MINUTE);
 
   expect(document.body.textContent).toContain('50%');
+  expect(document.body.textContent).not.toContain('Could not load');
 
   answerWith([vehicle(51)]);
   await wait(MINUTE);
@@ -131,12 +140,49 @@ test('no vehicles are not loaded again', async () => {
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-test('a failed first load is not tried again', async () => {
+test('a failed first load says so, and is not tried again by itself', async () => {
   vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
   await renderPage();
 
   await wait(5 * MINUTE);
 
-  expect(document.body.textContent).toContain('Connect vehicle');
+  expect(document.body.textContent).toContain('Could not load your vehicles');
+  expect(document.body.textContent).not.toContain('Connect vehicle');
+  expect(document.body.textContent).toContain('Link new vehicle');
   expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+test('"Try again" keeps the message until the vehicles are loaded', async () => {
+  vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
+  await renderPage();
+
+  let answer!: (response: any) => void;
+  vi.mocked(fetch).mockReturnValue(
+    new Promise((resolve) => {
+      answer = resolve;
+    }),
+  );
+  await clickTryAgain();
+
+  expect(document.body.textContent).toContain('Could not load your vehicles');
+  expect(fetch).toHaveBeenCalledTimes(2);
+
+  await act(async () => answer({ jsonData: [vehicle(50)] }));
+
+  expect(document.body.textContent).toContain('50%');
+  expect(document.body.textContent).not.toContain('Could not load');
+});
+
+test('"Try again" can fail and be used again', async () => {
+  vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
+  await renderPage();
+  await clickTryAgain();
+
+  expect(document.body.textContent).toContain('Could not load your vehicles');
+
+  answerWith([]);
+  await clickTryAgain();
+
+  expect(document.body.textContent).toContain('Connect vehicle');
+  expect(document.body.textContent).not.toContain('Could not load');
 });

@@ -4,6 +4,7 @@ import {
   Button,
   CircularProgress,
   cx,
+  LoadError,
   Panel,
   Slider,
   Spacer,
@@ -66,7 +67,7 @@ export function ChargePage() {
 }
 
 function VehiclesList() {
-  const { data, loading, refetch } = useQuery(
+  const { data, loading, lastError, refetch } = useQuery(
     (signal) =>
       fetch<Vehicle[]>('/vehicles', { signal }).then((r) => r.jsonData!),
     [],
@@ -78,7 +79,11 @@ function VehiclesList() {
     },
   );
 
-  if (loading && !data) {
+  // Only when there is nothing to show. When a later load fails, the vehicles
+  // stay, and it tries again by itself.
+  const showError = lastError != null && !data;
+
+  if (loading && !data && !showError) {
     return (
       <Stack alignItems="center">
         <CircularProgress />
@@ -90,7 +95,14 @@ function VehiclesList() {
 
   return (
     <Stack style={{ height: '100%' }}>
-      {vehicles.length === 0 && (
+      {showError && (
+        <LoadError
+          title="Could not load your vehicles"
+          onRetry={refetch}
+          isPending={loading}
+        />
+      )}
+      {data?.length === 0 && (
         <>
           <Stack horizontal alignItems="center" justifyContent="space-between">
             <h2 className="dmk-text-title1 dmk-text-600">
@@ -113,7 +125,7 @@ function VehiclesList() {
       </Stack>
       <div className="dmk-margin-top-m">
         <LinkVehicleButton>
-          {vehicles.length === 0 ? 'Connect vehicle' : 'Link new vehicle'}
+          {data?.length === 0 ? 'Connect vehicle' : 'Link new vehicle'}
         </LinkVehicleButton>
       </div>
       <p className="dmk-text-muted dmk-text-caption2">Use at your own risk.</p>
