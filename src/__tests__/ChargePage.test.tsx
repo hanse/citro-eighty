@@ -1,0 +1,142 @@
+// @vitest-environment jsdom
+import { ThemeProvider, ToastProvider } from '@devmoods/ui';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+
+import { AuthProvider } from '../frontend/Auth.js';
+import { ChargePage } from '../frontend/ChargePage.js';
+import { fetch } from '../frontend/fetch.js';
+
+vi.mock('../frontend/fetch.js', () => ({ fetch: vi.fn() }));
+
+const MINUTE = 60_000;
+
+const user = { id: '1', email: 'a@example.com', linkedVehicles: [] };
+
+let root: Root | undefined;
+
+beforeEach(() => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  vi.useFakeTimers();
+});
+
+afterEach(async () => {
+  await act(async () => root?.unmount());
+
+  document.body.innerHTML = '';
+  vi.mocked(fetch).mockReset();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+function vehicle(batteryLevel: number) {
+  return {
+    id: '1',
+    name: 'Citroën ë-C4',
+    year: 2024,
+    vin: 'vin',
+    batteryLevel,
+    isCharging: true,
+    desiredMaxCharge: 75,
+    isActive: false,
+    chargingLastUpdated: '2026-12-27T12:00:00Z',
+    odometerDistance: 1000,
+    odometerLastUpdated: '2026-12-27T12:00:00Z',
+  };
+}
+
+function answerWith(vehicles: ReturnType<typeof vehicle>[]) {
+  vi.mocked(fetch).mockResolvedValue({ jsonData: vehicles } as any);
+}
+
+async function renderPage() {
+  const container = document.body.appendChild(document.createElement('div'));
+  root = createRoot(container);
+
+  await act(async () =>
+    root!.render(
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider currentUser={user}>
+            <ChargePage />
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>,
+    ),
+  );
+}
+
+async function wait(ms: number) {
+  await act(async () => vi.advanceTimersByTimeAsync(ms));
+}
+
+function changeSlider(value: string) {
+  const slider = document.querySelector<HTMLInputElement>('[type="range"]')!;
+  const { set } = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value',
+  )!;
+
+  act(() => {
+    set!.call(slider, value);
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+test('the battery level is loaded again each minute', async () => {
+  answerWith([vehicle(50)]);
+  await renderPage();
+  expect(document.body.textContent).toContain('50%');
+
+  answerWith([vehicle(51)]);
+  await wait(MINUTE);
+
+  expect(document.body.textContent).toContain('51%');
+});
+
+test('a new load keeps the max charge the user has not saved', async () => {
+  answerWith([vehicle(50)]);
+  await renderPage();
+  changeSlider('90');
+
+  answerWith([vehicle(51)]);
+  await wait(MINUTE);
+
+  expect(document.body.textContent).toContain('51%');
+  expect(document.body.textContent).toContain('90%');
+});
+
+test('a failed load keeps the vehicle, and tries again', async () => {
+  answerWith([vehicle(50)]);
+  await renderPage();
+
+  vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
+  await wait(MINUTE);
+
+  expect(document.body.textContent).toContain('50%');
+
+  answerWith([vehicle(51)]);
+  await wait(MINUTE);
+
+  expect(document.body.textContent).toContain('51%');
+});
+
+test('no vehicles are not loaded again', async () => {
+  answerWith([]);
+  await renderPage();
+
+  await wait(5 * MINUTE);
+
+  expect(document.body.textContent).toContain('Connect vehicle');
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+test('a failed first load is not tried again', async () => {
+  vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
+  await renderPage();
+
+  await wait(5 * MINUTE);
+
+  expect(document.body.textContent).toContain('Connect vehicle');
+  expect(fetch).toHaveBeenCalledTimes(1);
+});

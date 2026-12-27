@@ -4,6 +4,17 @@ import { createFetch } from '@devmoods/fetch';
 
 const logger = getLogger();
 
+/**
+ * Logs the body only for errors. Other answers have the VIN and location of the
+ * car, access tokens and link tokens.
+ */
+function logResponse(message: string, response: Response & { jsonData?: any }) {
+  logger.info(message, {
+    code: response.status,
+    ...(!response.ok && { data: response.jsonData }),
+  });
+}
+
 interface EnodeOptions {
   clientId: string;
   clientSecret: string;
@@ -29,12 +40,7 @@ export class Enode {
     });
 
     this.fetch.intercept({
-      response: (response) => {
-        logger.info('enode api response', {
-          code: response.status,
-          data: response.jsonData,
-        });
-      },
+      response: (response) => logResponse('enode api response', response),
     });
 
     this.fetchOauth = createFetch({
@@ -42,12 +48,7 @@ export class Enode {
     });
 
     this.fetchOauth.intercept({
-      response: (response) => {
-        logger.info('enode oauth response', {
-          code: response.status,
-          data: response.jsonData,
-        });
-      },
+      response: (response) => logResponse('enode oauth response', response),
     });
 
     this.accessToken = null;

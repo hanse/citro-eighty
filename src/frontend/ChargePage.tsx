@@ -33,6 +33,9 @@ interface Vehicle {
   odometerLastUpdated: string;
 }
 
+/** The server keeps the answer from Enode for a minute. */
+const REFETCH_INTERVAL_MS = 60_000;
+
 export function ChargePage() {
   const currentUser = useCurrentUser();
 
@@ -67,6 +70,12 @@ function VehiclesList() {
     (signal) =>
       fetch<Vehicle[]>('/vehicles', { signal }).then((r) => r.jsonData!),
     [],
+    {
+      // Only with vehicles. The page loads again after a new one is linked, and
+      // a first load that fails could fail each minute.
+      refetchInterval: (vehicles) =>
+        vehicles?.length ? REFETCH_INTERVAL_MS : false,
+    },
   );
 
   if (loading && !data) {
