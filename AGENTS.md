@@ -8,5 +8,5 @@
 ## Notes on this repo
 
 - Every SSR page logs a React hydration mismatch on `useId` ids (`_R_x_` vs `_R_x6_`). It is old and not from a `@devmoods/ui` upgrade: `src/entry-server.tsx` renders the whole `<html>` document, but `src/entry-client.tsx` hydrates only `#root`, so the trees differ.
-- A fresh worktree has no `node_modules`: run `pnpm install --frozen-lockfile` first. If there is no `.env`, copy `.env.example` to `.env`. Do not overwrite one that is there: Hagos makes it with the ports of the worktree. Start the app with `pnpm start` (there is no `dev` script). It uses `PORT` from `.env`, and needs Postgres and Redis running.
+- A fresh worktree has no `node_modules`: run `pnpm install --frozen-lockfile` first. Start the app with `pnpm start` (there is no `dev` script). It uses `PORT` from `.env`, and needs Postgres and Redis running.
 - To see the vehicle page in Chrome without login or Enode, load `/` with an init script that fakes `window.store` and `fetch`. Define `store` with `Object.defineProperty`, a getter that returns `{ user: { id, email } }` and an empty setter, as the page sets `window.store` itself. Answer `/api/vehicles` with a list of vehicles, or with a 502 to see a failed load. This gives one extra hydration error, as the server saw no user.
