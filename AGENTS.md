@@ -2,7 +2,7 @@
 
 - Agent rules go in this file. Never add a CLAUDE.md file.
 - `.hagos` is in `.gitignore`, and that is enough. Do not add tests, lint rules or other handling for `.hagos` files.
-- Never log tokens, login codes, emails, the VIN or the location of a car. Log the status code and ids, not a whole response, user or vehicle.
+- Never log tokens, login codes, emails, the VIN or the location of a car. Log the status code and ids, not a whole response, user or vehicle. The body of an error answer is fine, as in `src/api/enode.ts`.
 - Never put a secret in a URL path: the request log has the full path. Send it in the body, or in a query param that `before()` redacts, like `token` or `code`. `/auth/magic-link/:token` breaks this rule today; do not copy it.
 
 ## Notes on this repo
