@@ -19,7 +19,7 @@ import { type VehicleRecord } from './enode.js';
 import { postSlackMessageJob } from './jobs.js';
 import {
   enode,
-  getEnodeVehicles,
+  getLinkedVehicles,
   getVehicleSettings,
   saveVehicle,
 } from './services.js';
@@ -77,9 +77,9 @@ api.post('/setup', {}, auth.protect(), async () => {
 
 api.get('/vehicles', {}, auth.protect(), async () => {
   const user = auth.useCurrentUser()!;
-  const linkedVehicles = await getEnodeVehicles(user.id);
+  const linkedVehicles = await getLinkedVehicles(user.id);
   const settingsByVehicleId = await getVehicleSettings(
-    linkedVehicles.data.map((v) => v.id),
+    linkedVehicles.map((v) => v.id),
   );
 
   const displayName = (v: VehicleRecord) => {
@@ -89,7 +89,7 @@ api.get('/vehicles', {}, auth.protect(), async () => {
     );
   };
 
-  return linkedVehicles.data.map((v) => ({
+  return linkedVehicles.map((v) => ({
     id: v.id,
     vin: v.information.vin,
     name: displayName(v),

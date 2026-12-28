@@ -1,5 +1,6 @@
 import { config } from '@devmoods/config';
 import { getLogger, sql } from '@devmoods/express-extras';
+import { HttpError } from '@devmoods/fetch';
 
 import { cache, postgres } from './config.js';
 import {
@@ -166,3 +167,22 @@ export const getEnodeVehicles = cache.decorate(
   { expiresMs: 60 * 1000 },
   (userId: string) => enode.vehicles.listByUser(userId),
 );
+
+/**
+ * Enode makes the user when the first link starts. Before that it can answer
+ * 404, which means no vehicles and not an error. This is outside the cache, so
+ * a new vehicle shows at once after it is linked.
+ */
+export async function getLinkedVehicles(
+  userId: string,
+): Promise<VehicleRecord[]> {
+  try {
+    const { data } = await getEnodeVehicles(userId);
+    return data;
+  } catch (error) {
+    if (error instanceof HttpError && error.response.status === 404) {
+      return [];
+    }
+    throw error;
+  }
+}

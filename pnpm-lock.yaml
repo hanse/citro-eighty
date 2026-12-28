@@ -24,8 +24,8 @@ importers:
         specifier: ^0.11.0
         version: 0.11.0(@devmoods/config@0.5.0)
       '@devmoods/ui':
-        specifier: ^2.30.0
-        version: 2.30.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
+        specifier: ^2.31.0
+        version: 2.31.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
       '@dr.pogodin/react-helmet':
         specifier: ^3.3.3
         version: 3.3.3(react@19.3.1)
@@ -272,8 +272,8 @@ packages:
     peerDependencies:
       '@devmoods/config': '>=0.4.0 <1'
 
-  '@devmoods/ui@2.30.0':
-    resolution: {integrity: sha512-x1qtH1ZQIBGWN4AYwqRDD030clbr3iPPlDXJyTgcrq53X6KTdRoRv6Jt4V5hyegAMD6aA9H1ZddnGlh4Oey7dg==}
+  '@devmoods/ui@2.31.0':
+    resolution: {integrity: sha512-XRo51n1d/o9C4sFtwqBWLkFPvDfa+lkqWSzJGObV0nfM2CSit573kww7iDhcw3CVsrfr1BOIcaSjQ5KRNpTREg==}
     peerDependencies:
       '@types/react': '>=19.2'
       '@types/react-dom': '>=19.2'
@@ -2445,10 +2445,10 @@ snapshots:
     dependencies:
       '@standard-schema/spec': 1.1.0
 
-  '@devmoods/forms-ui@0.19.0(@devmoods/forms@0.19.0(react@19.3.1))(@devmoods/ui@2.30.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@devmoods/forms-ui@0.19.0(@devmoods/forms@0.19.0(react@19.3.1))(@devmoods/ui@2.31.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@devmoods/forms': 0.19.0(react@19.3.1)
-      '@devmoods/ui': 2.30.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
+      '@devmoods/ui': 2.31.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -2470,8 +2470,8 @@ snapshots:
       '@devmoods/express-extras': 0.84.0(@devmoods/config@0.5.0)(@opentelemetry/api@1.10.0)(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(rolldown@1.2.18)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(@vitejs/plugin-react@6.3.0(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.0)(rolldown@1.2.18)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)))(arktype@2.2.9)(babel-plugin-react-compiler@1.0.0)(faktory-worker@4.7.1)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15))
       '@devmoods/fetch': 4.3.2
       '@devmoods/forms': 0.19.0(react@19.3.1)
-      '@devmoods/forms-ui': 0.19.0(@devmoods/forms@0.19.0(react@19.3.1))(@devmoods/ui@2.30.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@devmoods/ui': 2.30.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
+      '@devmoods/forms-ui': 0.19.0(@devmoods/forms@0.19.0(react@19.3.1))(@devmoods/ui@2.31.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@devmoods/ui': 2.31.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
       '@tanstack/react-query': 5.108.7(@types/react@19.3.0)(react@19.3.1)
       arktype: 3.0.6
       date-fns: 4.4.0
@@ -2513,7 +2513,7 @@ snapshots:
       - rollup
       - webpack
 
-  '@devmoods/ui@2.30.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
+  '@devmoods/ui@2.31.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ariakit/react': 0.4.44(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       classnames: 2.5.1
