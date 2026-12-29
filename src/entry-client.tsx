@@ -7,8 +7,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { AuthProvider } from './frontend/Auth.js';
 import { Root, routes } from './frontend/Root.js';
 
-if (typeof (window as any).global === 'undefined') {
-  (window as any).global = window;
+if (typeof window.global === 'undefined') {
+  window.global = window;
 }
 
 const router = createBrowserRouter(routes);

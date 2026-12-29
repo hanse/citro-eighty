@@ -52,7 +52,7 @@ export function MagicLinkLoginForm() {
     const params = new URLSearchParams({
       challengeId: response.jsonData!.challengeId,
     });
-    navigate(`/otp?${params}`);
+    await navigate(`/otp?${params}`);
   });
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {

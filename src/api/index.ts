@@ -43,7 +43,15 @@ export const app = impress({
 
 const logger = getLogger();
 
-app.use(before({ csrf: true, auth }));
+app.use(
+  before({
+    csrf: true,
+    auth,
+    // Each page asks for it. An empty script, unless a proxy in front of the
+    // app answers first.
+    analyticsScript: '/analytics.js',
+  }),
+);
 
 app.use('/api/auth', auth.createRouter());
 

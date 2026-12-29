@@ -1,6 +1,6 @@
 import { config } from '@devmoods/config';
 import { getLogger } from '@devmoods/express-extras';
-import { createFetch } from '@devmoods/fetch';
+import { createFetch, HttpError } from '@devmoods/fetch';
 
 const logger = getLogger();
 
@@ -8,7 +8,10 @@ const logger = getLogger();
  * Logs the body only for errors. Other answers have the VIN and location of the
  * car, access tokens and link tokens.
  */
-function logResponse(message: string, response: Response & { jsonData?: any }) {
+function logResponse(
+  message: string,
+  response: Response & { jsonData?: unknown },
+) {
   logger.info(message, {
     code: response.status,
     ...(!response.ok && { data: response.jsonData }),
@@ -166,6 +169,7 @@ interface UsersLinkResponse {
 
 class Users {
   constructor(private readonly enode: Enode) {}
+
   async link(
     userId: string,
     {
@@ -196,8 +200,10 @@ class Users {
       );
 
       return response.jsonData!;
-    } catch (error: any) {
-      logger.warn('link failed', { data: error?.response?.jsonData });
+    } catch (error) {
+      logger.warn('link failed', {
+        data: error instanceof HttpError ? error.response.jsonData : undefined,
+      });
       throw error;
     }
   }
@@ -229,8 +235,8 @@ export interface VehicleRecord {
     distance?: number;
     lastUpdated?: string;
   };
-  smartChargingPolicy: Record<string, any>;
-  location: Record<string, any>;
+  smartChargingPolicy: Record<string, unknown>;
+  location: Record<string, unknown>;
 }
 
 export interface PaginatedResponse<T> {

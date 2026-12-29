@@ -14,8 +14,10 @@ The tests need Node 26, and Postgres and Redis running locally. They use their o
 
 ```sh
 createdb -h localhost -O citroen citroen_test
-DOTENV_CONFIG_PATH=.env.test pnpm manage migrate init
-DOTENV_CONFIG_PATH=.env.test pnpm manage migrate up
+VITEST=1 pnpm manage migrate init
+VITEST=1 pnpm manage migrate up
 ```
+
+`VITEST=1` makes the command read `.env.test`. Without it, it reads `.env` and runs on your own database.
 
 Then run `pnpm test`.
