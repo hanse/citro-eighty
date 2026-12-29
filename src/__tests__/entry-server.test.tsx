@@ -28,3 +28,13 @@ test.each([
   expect(result.status).toBe(200);
   expect(result.context.title.toString()).toContain(`>${title}</title>`);
 });
+
+test('an unknown page is a 404, and says so', async () => {
+  const result = await render(
+    new Request('http://localhost/unknown'),
+    renderOptions(),
+  );
+
+  expect(result.status).toBe(404);
+  expect(result.html).toContain('404 Not Found');
+});

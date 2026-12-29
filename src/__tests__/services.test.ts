@@ -1,6 +1,7 @@
 import { HttpError } from '@devmoods/fetch';
 
 import { redis } from '../api/config.js';
+import { type VehicleRecord } from '../api/enode.js';
 import { enode, getEnodeVehicles, getLinkedVehicles } from '../api/services.js';
 
 const USER_ID = 'services-test-user';
@@ -34,7 +35,7 @@ test('a vehicle shows at once after the user is made in Enode', async () => {
   const listByUser = answerWithStatus(404);
   await getLinkedVehicles(USER_ID);
 
-  const vehicles = [{ id: '1' }] as any;
+  const vehicles = [{ id: '1' }] as VehicleRecord[];
   listByUser.mockResolvedValue({
     data: vehicles,
     pagination: { after: null, before: null },

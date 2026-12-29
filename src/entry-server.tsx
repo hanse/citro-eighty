@@ -29,7 +29,7 @@ export async function render(
 
   const initialData = await options.getInitialData(req);
 
-  const currentUser = (initialData as any).user;
+  const currentUser = (initialData as Partial<Window['store']>).user;
 
   const html = renderToString(
     <html lang="en">

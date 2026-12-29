@@ -1,6 +1,7 @@
 import { getLogger } from '@devmoods/express-extras';
 import { createTestClient } from '@devmoods/express-extras/vitest';
 
+import { auth } from '../api/auth.js';
 import { redis } from '../api/config.js';
 import { app } from '../api/index.js';
 
@@ -67,6 +68,7 @@ test('the request log hides tokens in the query', async () => {
     const logged = info.mock.calls.filter(([message]) =>
       message.startsWith('http '),
     );
+
     expect(logged).toHaveLength(2);
     expect(JSON.stringify(logged)).not.toMatch(/secret|123456/);
     expect(logged[0]?.[1]).toMatchObject({
@@ -76,4 +78,40 @@ test('the request log hides tokens in the query', async () => {
   } finally {
     info.mockRestore();
   }
+});
+
+test('the request log hides the token of a login link', async () => {
+  const info = vi.spyOn(getLogger('http'), 'info');
+  const client = await createTestClient(app);
+  const token = await auth.createTemporaryToken({
+    id: 'app-test-user',
+    email: 'app-test@example.com',
+    isSuperuser: false,
+  });
+
+  try {
+    await client.get(`/api/auth/magic-link/${token}`);
+
+    const logged = info.mock.calls.filter(([message]) =>
+      message.startsWith('http '),
+    );
+
+    expect(logged).toHaveLength(2);
+    expect(JSON.stringify(logged)).not.toContain(token);
+    expect(logged[0]?.[1]).toMatchObject({
+      path: '/api/auth/magic-link/[redacted]',
+    });
+  } finally {
+    info.mockRestore();
+    await auth.endTemporaryTokens('app-test-user');
+  }
+});
+
+test('GET /analytics.js is an empty script', async () => {
+  const client = await createTestClient(app);
+
+  const response = await client.get('/analytics.js');
+
+  expect(response.status).toBe(200);
+  expect(response.headers.get('content-type')).toContain('text/javascript');
 });

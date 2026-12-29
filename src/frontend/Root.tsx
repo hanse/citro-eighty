@@ -13,7 +13,13 @@ import {
 } from '@devmoods/ui';
 import { Helmet, HelmetProvider } from '@dr.pogodin/react-helmet';
 import { type ComponentProps, type ReactNode, StrictMode } from 'react';
-import { NavLink, Outlet, useRouteError, type RouteObject } from 'react-router';
+import {
+  isRouteErrorResponse,
+  NavLink,
+  Outlet,
+  useRouteError,
+  type RouteObject,
+} from 'react-router';
 
 import { MagicLinkOtp, SignedOut, VerifyMagicLink } from './Auth.jsx';
 import { ChargePage } from './ChargePage.jsx';
@@ -34,8 +40,17 @@ const theme = createTheme({
   },
 });
 
+function getErrorMessage(error: unknown) {
+  // Like the 404 for an unknown page
+  if (isRouteErrorResponse(error)) {
+    return `${error.status} ${error.statusText}`;
+  }
+
+  return error instanceof Error ? error.message : String(error);
+}
+
 function ErrorElement() {
-  const error: any = useRouteError();
+  const error = useRouteError();
   return (
     <Stack
       alignItems="center"
@@ -47,7 +62,7 @@ function ErrorElement() {
         <p className="dmk-margin-top-s">Something went wrong</p>
 
         <pre className="dmk-margin-top-l" style={{ overflow: 'scroll' }}>
-          {error.message}
+          {getErrorMessage(error)}
         </pre>
       </Panel>
     </Stack>

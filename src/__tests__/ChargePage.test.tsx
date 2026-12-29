@@ -46,7 +46,9 @@ function vehicle(batteryLevel: number) {
 }
 
 function answerWith(vehicles: ReturnType<typeof vehicle>[]) {
-  vi.mocked(fetch).mockResolvedValue({ jsonData: vehicles } as any);
+  vi.mocked(fetch).mockResolvedValue(
+    Object.assign(new Response(), { jsonData: vehicles }),
+  );
 }
 
 async function renderPage() {
@@ -94,6 +96,7 @@ function changeSlider(value: string) {
 test('the battery level is loaded again each minute', async () => {
   answerWith([vehicle(50)]);
   await renderPage();
+
   expect(document.body.textContent).toContain('50%');
 
   answerWith([vehicle(51)]);
@@ -156,7 +159,7 @@ test('"Try again" keeps the message until the vehicles are loaded', async () => 
   vi.mocked(fetch).mockRejectedValue(new Error('Offline'));
   await renderPage();
 
-  let answer!: (response: any) => void;
+  let answer!: (response: Awaited<ReturnType<typeof fetch>>) => void;
   vi.mocked(fetch).mockReturnValue(
     new Promise((resolve) => {
       answer = resolve;
@@ -167,7 +170,9 @@ test('"Try again" keeps the message until the vehicles are loaded', async () => 
   expect(document.body.textContent).toContain('Could not load your vehicles');
   expect(fetch).toHaveBeenCalledTimes(2);
 
-  await act(async () => answer({ jsonData: [vehicle(50)] }));
+  await act(async () =>
+    answer(Object.assign(new Response(), { jsonData: [vehicle(50)] })),
+  );
 
   expect(document.body.textContent).toContain('50%');
   expect(document.body.textContent).not.toContain('Could not load');
